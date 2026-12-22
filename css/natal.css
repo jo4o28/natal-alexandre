@@ -1,0 +1,739 @@
+/* ======================================================================
+   CARTÃO DE NATAL VINTAGE & FRUFRU — JOÃO PARA ALEXANDRE
+   Inspirado em: capa HOLIDAY 1955, adesivos retrô & cartão bordado xadrez
+   ====================================================================== */
+
+:root {
+  --desk-pine: #193829;
+  --desk-pine-dark: #10251b;
+  --paper-cream: #f7efe0;
+  --paper-warm: #efe3cc;
+  --paper-ivory: #fcf7ec;
+  --xmas-red: #9f2326;
+  --xmas-red-bright: #be3133;
+  --xmas-red-soft: #d9827b;
+  --xmas-green: #1f5338;
+  --xmas-green-light: #356c4b;
+  --xmas-gold: #c1933b;
+  --xmas-gold-bright: #e5c16a;
+  --ink-brown: #3e2820;
+  --ink-muted: #694c40;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--desk-pine);
+  background-image:
+    radial-gradient(rgba(229, 193, 106, 0.14) 1.5px, transparent 1.5px),
+    radial-gradient(rgba(252, 247, 236, 0.08) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 0%, #244f3a 0%, #163224 55%, #0e2017 100%);
+  background-size: 46px 46px, 46px 46px, 100% 100%;
+  background-position: 0 0, 23px 23px, 0 0;
+  background-attachment: fixed;
+  color: var(--ink-brown);
+  font-family: 'Lora', Georgia, serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── TIPOGRAFIA RETRÔ ─────────────────────────────────────────────────── */
+.font-holiday {
+  font-family: 'Ultra', Georgia, serif;
+  letter-spacing: 0.03em;
+}
+.font-retro-script {
+  font-family: 'Lobster Two', cursive;
+}
+.font-hand {
+  font-family: 'Caveat', cursive;
+}
+.font-serif-card {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+.font-body-card {
+  font-family: 'Lora', Georgia, serif;
+}
+.font-stamp {
+  font-family: 'Courier Prime', monospace;
+}
+
+/* Título estilo HOLIDAY 1955 (letras vermelhas e verdes intercaladas) */
+.holiday-letters {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.02em;
+  line-height: 0.92;
+  filter: drop-shadow(0 3px 0 rgba(252, 247, 236, 0.95)) drop-shadow(0 5px 8px rgba(62, 40, 32, 0.16));
+}
+.holiday-letters .c-red {
+  color: var(--xmas-red-bright);
+}
+.holiday-letters .c-green {
+  color: var(--xmas-green);
+}
+.holiday-letters .letter-gap {
+  width: 0.28em;
+}
+
+/* Lettering sombreado retrô estilo adesivo "Merry Christmas" */
+.retro-ribbon-title {
+  color: var(--xmas-red);
+  text-shadow:
+    -2px -2px 0 #fcf7ec,
+    2px -2px 0 #fcf7ec,
+    -2px 2px 0 #fcf7ec,
+    2px 2px 0 #fcf7ec,
+    4px 4px 0 var(--xmas-green),
+    6px 6px 0 rgba(193, 147, 59, 0.55);
+  line-height: 0.96;
+}
+
+/* ── NEVE & BRILHOS EM CANVAS ─────────────────────────────────────────── */
+#snow-canvas, #confetti-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#snow-canvas {
+  z-index: 35;
+  transition: opacity 0.4s ease;
+}
+#snow-canvas.paused {
+  opacity: 0;
+}
+#confetti-canvas {
+  z-index: 95;
+}
+
+/* ── LUZINHAS DE NATAL NA MESA (TOPO) ─────────────────────────────────── */
+.fairy-lights-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 24px;
+  overflow: hidden;
+}
+.fairy-lights-bar::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: -2%;
+  right: -2%;
+  height: 16px;
+  border-bottom: 1.5px solid rgba(229, 193, 106, 0.35);
+  border-radius: 50%;
+}
+.fairy-bulb {
+  width: 8px;
+  height: 12px;
+  border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+  margin-top: 12px;
+  position: relative;
+  animation: bulbGlow 2.8s ease-in-out infinite;
+}
+.fairy-bulb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 4px;
+  height: 4px;
+  background: #4e4228;
+  border-radius: 1px;
+}
+.fairy-bulb.b-gold { background: #ffe49c; box-shadow: 0 0 12px 3px rgba(255, 224, 130, 0.62); }
+.fairy-bulb.b-red  { background: #e85552; box-shadow: 0 0 11px 3px rgba(228, 76, 72, 0.55); animation-delay: 0.9s; }
+.fairy-bulb.b-green { background: #6ad392; box-shadow: 0 0 11px 2px rgba(106, 211, 146, 0.45); animation-delay: 1.7s; }
+@keyframes bulbGlow {
+  0%, 100% { opacity: 0.72; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+
+/* ── ENFEITES DA MESA NAS LATERAIS (DESKTOP) ──────────────────────────── */
+.desk-side-decor {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(60px, 11vw, 180px);
+  pointer-events: none;
+  z-index: 8;
+  display: none;
+  flex-direction: column;
+  justify-content: space-around;
+  align-items: center;
+  padding: 64px 8px;
+}
+@media (min-width: 1180px) {
+  .desk-side-decor {
+    display: flex;
+  }
+}
+.desk-side-left { left: 0; }
+.desk-side-right { right: 0; }
+.desk-charm {
+  opacity: 0.72;
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.35));
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+@keyframes gentleFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-7px) rotate(var(--r, 0deg)); }
+}
+
+/* ── MOLDURA LATERAL INTERNA DE AZEVINHO & LAÇOS (Ref. 3) ─────────────── */
+.card-inner-rail {
+  position: absolute;
+  top: 84px;
+  bottom: 84px;
+  width: 34px;
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+@media (min-width: 768px) {
+  .card-inner-rail {
+    display: flex;
+  }
+}
+.card-inner-rail.left { left: 14px; }
+.card-inner-rail.right { right: 14px; }
+.rail-stem {
+  width: 1.5px;
+  flex: 1;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(31, 83, 56, 0.42) 15%,
+    rgba(159, 35, 38, 0.36) 50%,
+    rgba(31, 83, 56, 0.42) 85%,
+    transparent 100%
+  );
+  margin: 8px 0;
+}
+
+/* Pequenos laços de azevinho nos cantos internos do cartão */
+.corner-holly {
+  position: absolute;
+  pointer-events: none;
+  z-index: 6;
+  width: 56px;
+  height: 56px;
+  opacity: 0.92;
+}
+@media (max-width: 639px) {
+  .corner-holly {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Botão flutuante discreto de neve */
+.snow-toggle-btn {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: 999px;
+  background: rgba(252, 247, 236, 0.94);
+  color: var(--xmas-green);
+  border: 2px solid var(--xmas-red);
+  box-shadow: 0 4px 12px rgba(16, 37, 27, 0.28);
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.snow-toggle-btn:hover {
+  transform: translateY(-2px);
+  background: #fffdf8;
+}
+@media (min-width: 640px) {
+  .snow-toggle-btn {
+    top: 14px;
+    right: 14px;
+    padding: 0.45rem 0.85rem;
+    font-size: 11px;
+  }
+}
+
+/* ── CARTÃO PRINCIPAL COM BORDA XADREZ (GINGHAM) ─────────────────────── */
+.gingham-outer-frame {
+  padding: 16px;
+  border-radius: 6px;
+  background-color: var(--paper-cream);
+  /* Xadrezinho reto (gingham) fiel à referência 3 */
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(162, 42, 44, 0.72) 0px,
+      rgba(162, 42, 44, 0.72) 14px,
+      transparent 14px,
+      transparent 28px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(162, 42, 44, 0.62) 0px,
+      rgba(162, 42, 44, 0.62) 14px,
+      rgba(247, 239, 224, 0.88) 14px,
+      rgba(247, 239, 224, 0.88) 28px
+    );
+  box-shadow:
+    0 24px 60px rgba(7, 19, 13, 0.55),
+    0 6px 18px rgba(7, 19, 13, 0.35),
+    inset 0 0 0 2px rgba(252, 247, 236, 0.85);
+}
+
+@media (min-width: 640px) {
+  .gingham-outer-frame {
+    padding: 20px;
+  }
+}
+
+/* Papel algodão texturizado interno */
+.cotton-paper {
+  position: relative;
+  background-color: var(--paper-cream);
+  background-image:
+    radial-gradient(rgba(130, 92, 55, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(159, 35, 38, 0.045) 1px, transparent 1px),
+    linear-gradient(180deg, #faf3e5 0%, #f5ebda 50%, #f2e5ce 100%);
+  background-size: 22px 22px, 31px 31px, 100% 100%;
+  background-position: 0 0, 11px 11px, 0 0;
+  border: 2px solid var(--xmas-red);
+  box-shadow:
+    inset 0 0 0 6px var(--paper-cream),
+    inset 0 0 0 7px rgba(193, 147, 59, 0.55),
+    inset 0 0 40px rgba(168, 128, 82, 0.14);
+}
+
+/* Ilustrações em aquarela fundidas no papel creme */
+.sticker-blend {
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) saturate(1.04);
+  user-select: none;
+  pointer-events: none;
+}
+
+.sticker-float {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: auto;
+}
+.sticker-float:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+}
+
+/* ── MOLDURA OVAL FESTONADA (SCALLOPED) — Fiel à referência 3 ────────── */
+.scalloped-oval {
+  position: relative;
+  width: min(300px, 78vw);
+  margin: 0 auto;
+  padding: 18px 18px 16px;
+  border-radius: 50% / 46%;
+  background: radial-gradient(ellipse at center, #fffaf0 0%, #f8efde 72%, #efe2c9 100%);
+  border: 3px dotted var(--xmas-red);
+  box-shadow:
+    0 0 0 5px var(--paper-cream),
+    0 0 0 7px rgba(159, 35, 38, 0.72),
+    inset 0 0 24px rgba(193, 147, 59, 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scalloped-oval-photo {
+  border-radius: 50% / 46%;
+  overflow: hidden;
+  border: 3px solid var(--xmas-red);
+  box-shadow: 0 0 0 4px #fcf7ec, 0 0 0 6px var(--xmas-gold);
+}
+
+/* ── POLAROIDS & FITINHAS ADESIVAS ────────────────────────────────────── */
+.polaroid {
+  position: relative;
+  background: #fffdf8;
+  padding: 11px 11px 38px 11px;
+  border: 1px solid rgba(152, 120, 88, 0.35);
+  box-shadow:
+    0 10px 24px rgba(62, 40, 32, 0.18),
+    0 2px 6px rgba(62, 40, 32, 0.12);
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+.polaroid:hover {
+  transform: translateY(-6px) rotate(var(--hover-rot, 0deg)) scale(1.02) !important;
+  box-shadow:
+    0 18px 34px rgba(62, 40, 32, 0.25),
+    0 4px 10px rgba(62, 40, 32, 0.14);
+  z-index: 20;
+}
+
+.polaroid-photo {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(62, 40, 32, 0.12);
+  background: #e9dec9;
+}
+
+.polaroid-caption {
+  position: absolute;
+  bottom: 7px;
+  left: 12px;
+  right: 12px;
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 20px;
+  line-height: 1.05;
+  color: var(--ink-brown);
+  font-weight: 700;
+}
+
+/* Washi Tape xadrezinha & creme */
+.tape-gingham {
+  position: absolute;
+  width: 82px;
+  height: 22px;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(159, 35, 38, 0.55) 0px,
+      rgba(159, 35, 38, 0.55) 7px,
+      transparent 7px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(159, 35, 38, 0.45) 0px,
+      rgba(159, 35, 38, 0.45) 7px,
+      rgba(255, 250, 240, 0.72) 7px,
+      rgba(255, 250, 240, 0.72) 14px
+    );
+  box-shadow: 0 2px 5px rgba(62, 40, 32, 0.18);
+  border-left: 2px dashed rgba(255, 255, 255, 0.65);
+  border-right: 2px dashed rgba(255, 255, 255, 0.65);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tape-green {
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(31, 83, 56, 0.68) 0px,
+    rgba(31, 83, 56, 0.68) 6px,
+    rgba(252, 247, 236, 0.75) 6px,
+    rgba(252, 247, 236, 0.75) 12px
+  );
+  box-shadow: 0 2px 5px rgba(62, 40, 32, 0.16);
+  border-left: 2px dashed rgba(255, 255, 255, 0.6);
+  border-right: 2px dashed rgba(255, 255, 255, 0.6);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.tape-gold {
+  position: absolute;
+  width: 78px;
+  height: 20px;
+  background: rgba(229, 193, 106, 0.62);
+  box-shadow: 0 2px 5px rgba(62, 40, 32, 0.14);
+  border-left: 2px dashed rgba(255, 255, 255, 0.65);
+  border-right: 2px dashed rgba(255, 255, 255, 0.65);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ── NOTAS & BILHETES DE PAPEL ────────────────────────────────────────── */
+.note-card {
+  position: relative;
+  background: #fffaf0;
+  border: 2px solid rgba(159, 35, 38, 0.58);
+  box-shadow: 0 8px 20px rgba(62, 40, 32, 0.12);
+  border-radius: 4px;
+}
+.note-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1.5px dashed rgba(193, 147, 59, 0.68);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.note-card-lined {
+  position: relative;
+  background-color: #fffdf8;
+  background-image: linear-gradient(rgba(159, 35, 38, 0.10) 1px, transparent 1px);
+  background-size: 100% 31px;
+  border: 2px solid var(--xmas-green);
+  box-shadow:
+    0 10px 26px rgba(62, 40, 32, 0.12),
+    inset 0 0 0 5px #fffdf8,
+    inset 0 0 0 6px rgba(159, 35, 38, 0.35);
+  border-radius: 3px;
+}
+
+/* Carimbo postal redondo estilo adesivo */
+.retro-stamp {
+  width: 96px;
+  height: 96px;
+  border-radius: 9999px;
+  border: 2.5px dashed var(--xmas-red);
+  background: rgba(252, 247, 236, 0.85);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px;
+  color: var(--xmas-red);
+  box-shadow: inset 0 0 0 4px rgba(252, 247, 236, 0.9), inset 0 0 0 5.5px rgba(159, 35, 38, 0.35);
+}
+
+.retro-stamp-red {
+  width: 108px;
+  height: 108px;
+  border-radius: 9999px;
+  background: var(--xmas-red);
+  color: #fcf7ec;
+  border: 3px solid #fcf7ec;
+  box-shadow: 0 0 0 2px var(--xmas-red), 0 8px 18px rgba(62, 40, 32, 0.24);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+}
+
+/* Selo de fita/etiqueta */
+.ribbon-tag {
+  display: inline-block;
+  background: var(--xmas-green);
+  color: #fcf7ec;
+  padding: 0.35rem 1rem;
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border: 1.5px solid var(--xmas-gold-bright);
+  box-shadow: 3px 3px 0 rgba(159, 35, 38, 0.85);
+}
+
+.ribbon-tag-red {
+  background: var(--xmas-red);
+  box-shadow: 3px 3px 0 var(--xmas-green);
+}
+
+/* Divisor ornamental com estrelinhas douradas */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  color: var(--xmas-gold);
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: "";
+  flex: 1;
+  max-width: 180px;
+  height: 2px;
+  background-image: linear-gradient(90deg, transparent, var(--xmas-red), transparent);
+  opacity: 0.55;
+}
+
+/* ── BOTÕES RETRÔ FRUFRU ──────────────────────────────────────────────── */
+.btn-xmas-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--xmas-red);
+  color: #fcf7ec;
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.7rem;
+  border-radius: 9999px;
+  border: 2px solid #fcf7ec;
+  box-shadow: 0 0 0 2px var(--xmas-red), 0 6px 0 var(--xmas-green), 0 12px 24px rgba(62, 40, 32, 0.25);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-xmas-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 2px var(--xmas-red), 0 8px 0 var(--xmas-green), 0 16px 28px rgba(62, 40, 32, 0.28);
+}
+.btn-xmas-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 2px var(--xmas-red), 0 2px 0 var(--xmas-green);
+}
+
+.btn-xmas-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  background: #fcf7ec;
+  color: var(--xmas-green);
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1.35rem;
+  border-radius: 9999px;
+  border: 2px solid var(--xmas-green);
+  box-shadow: 3px 3px 0 rgba(193, 147, 59, 0.65);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+.btn-xmas-secondary:hover {
+  transform: translateY(-2px);
+  background: #fffdf8;
+}
+
+/* ── ESTRELINHAS DOURADAS DECORATIVAS ─────────────────────────────────── */
+.sparkle {
+  color: var(--xmas-gold);
+  display: inline-block;
+  line-height: 1;
+  user-select: none;
+}
+@keyframes gentleTwinkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(12deg); opacity: 1; }
+}
+.twinkle {
+  animation: gentleTwinkle 3.2s ease-in-out infinite;
+}
+
+/* ── ANIMAÇÃO DE ABERTURA DO CARTÃO ───────────────────────────────────── */
+@keyframes cardOpenReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.card-reveal {
+  animation: cardOpenReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ── LIGHTBOX POSTAL ──────────────────────────────────────────────────── */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: rgba(16, 37, 27, 0.84);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.lightbox-backdrop.hidden {
+  display: none !important;
+}
+.lightbox-card {
+  position: relative;
+  max-width: min(680px, 94vw);
+  max-height: 92vh;
+  background: #fffdf8;
+  padding: 14px 14px 20px;
+  border: 3px solid var(--xmas-red);
+  box-shadow: 0 0 0 5px #fcf7ec, 0 24px 60px rgba(0, 0, 0, 0.55);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: cardOpenReveal 0.3s ease both;
+}
+.lightbox-card img {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+  border: 1px solid rgba(62, 40, 32, 0.16);
+}
+
+/* ── TOAST FESTIVO ────────────────────────────────────────────────────── */
+#toast-container {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: min(90vw, 380px);
+}
+.toast-msg {
+  background: #fcf7ec;
+  color: var(--xmas-red);
+  border: 2px solid var(--xmas-red);
+  box-shadow: 4px 4px 0 var(--xmas-green), 0 12px 28px rgba(0, 0, 0, 0.3);
+  padding: 0.7rem 1.2rem;
+  border-radius: 9999px;
+  text-align: center;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  animation: cardOpenReveal 0.28s ease both;
+}
+
+/* ── IMPRESSÃO ────────────────────────────────────────────────────────── */
+@media print {
+  body {
+    background: #fff !important;
+  }
+  #snow-canvas, #confetti-canvas, .snow-toggle-btn, .no-print, #toast-container {
+    display: none !important;
+  }
+  .gingham-outer-frame {
+    box-shadow: none !important;
+  }
+}

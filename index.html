@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#193829"/>
+  <title>Feliz Natal, Alexandre! — Cartão de João</title>
+
+  <!-- Fontes vintage retrô -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Lobster+Two:ital,wght@0,700;1,700&family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Ultra&display=swap" rel="stylesheet"/>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/natal.css"/>
+</head>
+<body class="pt-16 pb-8 sm:pt-11 sm:pb-10 px-3 sm:px-6 flex flex-col items-center justify-center min-h-screen">
+
+  <!-- Luzinhas de Natal delicadas no topo da mesa -->
+  <div class="fairy-lights-bar no-print" aria-hidden="true">
+    <span class="fairy-bulb b-gold"></span>
+    <span class="fairy-bulb b-red"></span>
+    <span class="fairy-bulb b-green"></span>
+    <span class="fairy-bulb b-gold"></span>
+    <span class="fairy-bulb b-red"></span>
+    <span class="fairy-bulb b-gold hidden sm:inline-block"></span>
+    <span class="fairy-bulb b-green hidden sm:inline-block"></span>
+    <span class="fairy-bulb b-red hidden md:inline-block"></span>
+    <span class="fairy-bulb b-gold hidden md:inline-block"></span>
+    <span class="fairy-bulb b-green hidden lg:inline-block"></span>
+    <span class="fairy-bulb b-red hidden lg:inline-block"></span>
+    <span class="fairy-bulb b-gold hidden lg:inline-block"></span>
+  </div>
+
+  <!-- Decoração delicada nas laterais da mesa (preenche monitores largos) -->
+  <aside class="desk-side-decor desk-side-left no-print" aria-hidden="true">
+    <svg class="desk-charm w-14 h-14" style="--r:-14deg" viewBox="0 0 64 64" fill="none">
+      <path d="M32 6L36 22L50 14L40 28L58 32L40 36L50 50L36 42L32 58L28 42L14 50L24 36L6 32L24 28L14 14L28 22Z" fill="#e5c16a" fill-opacity="0.82"/>
+      <circle cx="32" cy="32" r="4" fill="#fff7dd"/>
+    </svg>
+    <div class="desk-charm w-20 h-20 rounded-full border-2 border-dashed border-[#e5c16a]/55 flex flex-col items-center justify-center text-[#f7efe0]/80 font-stamp text-[9px] font-bold tracking-[0.12em] uppercase" style="--r:-10deg; animation-delay:1.2s">
+      <span>★</span>
+      <span>25 DEZ</span>
+      <span>2026</span>
+    </div>
+    <svg class="desk-charm w-20 h-20" style="--r:8deg; animation-delay:2.1s" viewBox="0 0 64 64" fill="none">
+      <path d="M12 40C10 26 20 18 32 22C26 32 22 40 12 40Z" fill="#4f8b67"/>
+      <path d="M52 40C54 26 44 18 32 22C38 32 42 40 52 40Z" fill="#356c4b"/>
+      <path d="M32 48C22 42 18 32 32 22C46 32 42 42 32 48Z" fill="#2c6345"/>
+      <circle cx="28" cy="24" r="4" fill="#d94e4c"/>
+      <circle cx="36" cy="24" r="4" fill="#be3133"/>
+      <circle cx="32" cy="18" r="4" fill="#e85552"/>
+    </svg>
+    <svg class="desk-charm w-12 h-12" style="--r:12deg; animation-delay:0.6s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4L37 26L60 32L37 38L32 60L27 38L4 32L27 26Z" fill="#f5dfa8" fill-opacity="0.75"/>
+    </svg>
+  </aside>
+
+  <aside class="desk-side-decor desk-side-right no-print" aria-hidden="true">
+    <svg class="desk-charm w-20 h-20" style="--r:-8deg; animation-delay:0.5s" viewBox="0 0 64 64" fill="none">
+      <path d="M12 40C10 26 20 18 32 22C26 32 22 40 12 40Z" fill="#4f8b67"/>
+      <path d="M52 40C54 26 44 18 32 22C38 32 42 40 52 40Z" fill="#356c4b"/>
+      <path d="M32 48C22 42 18 32 32 22C46 32 42 42 32 48Z" fill="#2c6345"/>
+      <circle cx="28" cy="24" r="4" fill="#d94e4c"/>
+      <circle cx="36" cy="24" r="4" fill="#be3133"/>
+      <circle cx="32" cy="18" r="4" fill="#e85552"/>
+    </svg>
+    <svg class="desk-charm w-12 h-12" style="--r:-12deg; animation-delay:1.8s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 4L37 26L60 32L37 38L32 60L27 38L4 32L27 26Z" fill="#f5dfa8" fill-opacity="0.78"/>
+    </svg>
+    <div class="desk-charm w-20 h-20 rounded-full border-2 border-dashed border-[#e5c16a]/55 flex flex-col items-center justify-center text-[#f7efe0]/80 font-hand text-[19px] font-bold leading-none" style="--r:10deg; animation-delay:1s">
+      <span>Feliz</span>
+      <span>Natal!</span>
+    </div>
+    <svg class="desk-charm w-14 h-14" style="--r:15deg; animation-delay:2.4s" viewBox="0 0 64 64" fill="none">
+      <path d="M32 6L36 22L50 14L40 28L58 32L40 36L50 50L36 42L32 58L28 42L14 50L24 36L6 32L24 28L14 14L28 22Z" fill="#e5c16a" fill-opacity="0.82"/>
+      <circle cx="32" cy="32" r="4" fill="#fff7dd"/>
+    </svg>
+  </aside>
+
+  <!-- Neve/estrelinhas sutis e confete de celebração -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Botão fofo para ligar/pausar a neve -->
+  <button id="btn-toggle-snow" type="button" class="snow-toggle-btn no-print" aria-label="Alternar efeito de neve">
+    <span id="snow-dot">❄</span>
+    <span id="snow-label">Neve: ON</span>
+  </button>
+
+  <!-- Container central do Cartão (mais generoso para preencher melhor a tela) -->
+  <main class="w-full max-w-[1060px] mx-auto relative z-10">
+
+    <!-- ============================================================ -->
+    <!-- CAPA DO CARTÃO (FECHADO)                                     -->
+    <!-- ============================================================ -->
+    <section id="card-cover" class="gingham-outer-frame card-reveal">
+      <div class="cotton-paper px-6 sm:px-14 md:px-16 py-6 sm:py-7 flex flex-col items-center text-center relative overflow-hidden">
+
+        <!-- Cantinhos de azevinho (fiel à referência 3) -->
+        <svg class="corner-holly top-3 left-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly top-3 right-3 scale-x-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly bottom-3 left-3 scale-y-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly bottom-3 right-3 scale-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+
+        <!-- Colunas laterais delicadas de azevinho & estrelas -->
+        <div class="card-inner-rail left" aria-hidden="true">
+          <span class="sparkle twinkle text-lg">✦</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 -rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle text-base">✧</span>
+        </div>
+        <div class="card-inner-rail right" aria-hidden="true">
+          <span class="sparkle twinkle text-lg" style="animation-delay:0.8s">✦</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle text-base">✧</span>
+        </div>
+
+        <!-- Laço vermelho retrô no topo -->
+        <img
+          src="assets/stickers/bow.jpg"
+          alt="Laço vermelho de Natal com azevinho"
+          class="sticker-blend w-32 sm:w-40 -mt-1 mb-1.5"
+        />
+
+        <!-- Faixa de destinatário -->
+        <div class="ribbon-tag mb-3">De: João &nbsp;•&nbsp; Para: Alexandre</div>
+
+        <!-- Título gordinho estilo capa HOLIDAY 1955 -->
+        <h1 class="holiday-letters font-holiday text-[40px] sm:text-[62px] md:text-[72px] mb-1 gap-x-3 sm:gap-x-4" aria-label="Feliz Natal">
+          <span class="inline-block whitespace-nowrap"><span class="c-red">F</span><span class="c-green">E</span><span class="c-red">L</span><span class="c-green">I</span><span class="c-red">Z</span></span>
+          <span class="inline-block whitespace-nowrap"><span class="c-green">N</span><span class="c-red">A</span><span class="c-green">T</span><span class="c-red">A</span><span class="c-green">L</span></span>
+        </h1>
+
+        <p class="font-hand text-[24px] sm:text-[29px] text-[#9f2326] font-bold -mt-0.5 mb-4">
+          ~ um cartão especial para o meu pai ~
+        </p>
+
+        <!-- Composição central preenchida: selo + boneco de neve | árvore oval | gingerbread + selo -->
+        <div class="relative flex items-center justify-center gap-4 lg:gap-8 w-full mb-5">
+          <!-- Lateral esquerda (desktop) -->
+          <div class="hidden md:flex flex-col items-center gap-3 flex-1 max-w-[230px]">
+            <div class="retro-stamp -rotate-12">
+              <span class="font-stamp text-[8px] font-bold uppercase tracking-[0.12em]">COM TODO</span>
+              <span class="font-hand text-[20px] font-bold text-[#1f5338] leading-none my-0.5">Carinho</span>
+              <span class="font-stamp text-[8px] font-bold uppercase tracking-[0.1em]">★ 2026 ★</span>
+            </div>
+            <img
+              src="assets/stickers/snowman.jpg"
+              alt="Boneco de neve retrô"
+              class="sticker-blend sticker-float w-36 lg:w-40 -rotate-6"
+            />
+          </div>
+
+          <!-- Árvore na moldura oval festonada -->
+          <div class="scalloped-oval shrink-0">
+            <img
+              src="assets/stickers/tree.jpg"
+              alt="Árvore de Natal vintage em aquarela com laços vermelhos e velas"
+              class="sticker-blend w-[170px] sm:w-[205px]"
+            />
+          </div>
+
+          <!-- Lateral direita (desktop) -->
+          <div class="hidden md:flex flex-col items-center gap-3 flex-1 max-w-[230px]">
+            <img
+              src="assets/stickers/gingerbread.jpg"
+              alt="Biscoito de gengibre retrô"
+              class="sticker-blend sticker-float w-32 lg:w-36 rotate-6"
+            />
+            <div class="retro-stamp-red w-24 h-24 rotate-12">
+              <span class="text-xs leading-none">✦</span>
+              <span class="font-stamp text-[9px] font-bold uppercase tracking-[0.12em] leading-tight mt-0.5">MERRY<br/>CHRISTMAS</span>
+              <span class="font-stamp text-[8px] opacity-90 mt-0.5">25 DEZ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão para abrir o cartão -->
+        <div class="flex flex-col items-center gap-2.5">
+          <button id="btn-open-card" type="button" class="btn-xmas-primary">
+            <span>Abrir meu cartão</span>
+            <span>✦</span>
+          </button>
+          <span class="font-stamp text-[11px] uppercase tracking-[0.18em] text-[#694c40]">
+            25 de Dezembro • 2026
+          </span>
+        </div>
+
+        <!-- Adesivos compactos no rodapé da capa (mobile) -->
+        <div class="flex md:hidden items-center justify-center gap-6 mt-5">
+          <img src="assets/stickers/snowman.jpg" alt="Boneco de neve" class="sticker-blend w-20 -rotate-6"/>
+          <img src="assets/stickers/gingerbread.jpg" alt="Biscoito de gengibre" class="sticker-blend w-16 rotate-6"/>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- INTERIOR DO CARTÃO (ABERTO)                                  -->
+    <!-- ============================================================ -->
+    <section id="card-inside" class="hidden gingham-outer-frame card-reveal">
+      <div class="cotton-paper px-6 sm:px-14 md:px-16 py-8 sm:py-12 relative overflow-hidden">
+
+        <!-- Cantinhos de azevinho -->
+        <svg class="corner-holly top-3 left-3" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly top-3 right-3 scale-x-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly bottom-3 left-3 scale-y-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+        <svg class="corner-holly bottom-3 right-3 scale-[-1]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M8 10C22 6 32 14 28 28C16 28 8 20 8 10Z" fill="#2c6345"/>
+          <path d="M10 38C6 24 14 16 26 24C24 36 18 42 10 38Z" fill="#3b7854"/>
+          <circle cx="24" cy="20" r="3.6" fill="#be3133"/>
+          <circle cx="30" cy="14" r="3.2" fill="#9f2326"/>
+          <circle cx="31" cy="22" r="3" fill="#d94e4c"/>
+        </svg>
+
+        <!-- Trilhos laterais ornamentados ao longo de TODO o cartão aberto -->
+        <div class="card-inner-rail left" aria-hidden="true">
+          <span class="sparkle twinkle text-lg">✦</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 -rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle text-lg text-[#9f2326]">●</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 -rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle twinkle text-lg">✦</span>
+        </div>
+        <div class="card-inner-rail right" aria-hidden="true">
+          <span class="sparkle twinkle text-lg" style="animation-delay:0.8s">✦</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle text-lg text-[#9f2326]">●</span>
+          <div class="rail-stem"></div>
+          <img src="assets/stickers/bow.jpg" alt="" class="sticker-blend w-9 rotate-90 opacity-90"/>
+          <div class="rail-stem"></div>
+          <span class="sparkle twinkle text-lg" style="animation-delay:0.4s">✦</span>
+        </div>
+
+        <!-- Barra superior do cartão aberto -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-6 border-b-2 border-dotted border-[#9f2326]/40 no-print">
+          <button id="btn-back-cover" type="button" class="btn-xmas-secondary">
+            <span>←</span>
+            <span>Ver capa</span>
+          </button>
+          <span class="font-stamp text-[11px] uppercase tracking-[0.16em] text-[#9f2326] font-bold">
+            ★ Cartão de Natal • 2026 ★
+          </span>
+        </div>
+
+        <!-- CABEÇALHO INTERNO RETRÔ (preenchido nas laterais com selo e laço/estrelas) -->
+        <header class="flex flex-col items-center text-center mb-10 sm:mb-12 relative">
+          <!-- Selo esquerdo (desktop) -->
+          <div class="retro-stamp-red hidden md:flex absolute top-2 left-0 -rotate-12">
+            <span class="text-xs leading-none">✦</span>
+            <span class="font-stamp text-[9px] font-bold uppercase tracking-[0.14em] leading-tight mt-0.5">FEITO<br/>POR JOÃO</span>
+            <span class="font-stamp text-[8px] opacity-90 mt-0.5">♥</span>
+          </div>
+
+          <img
+            src="assets/stickers/bow.jpg"
+            alt="Laço vermelho de Natal"
+            class="sticker-blend w-36 sm:w-44 mb-1"
+          />
+
+          <div class="font-retro-script retro-ribbon-title text-[52px] sm:text-[74px] md:text-[84px] mb-2 -rotate-1">
+            Feliz Natal!
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+            <span class="ribbon-tag ribbon-tag-red">Para: Pai Alexandre</span>
+            <span class="font-hand text-[26px] sm:text-[30px] text-[#1f5338] font-bold">
+              feito com carinho por João
+            </span>
+          </div>
+
+          <!-- Carimbo postal direito (desktop) -->
+          <div class="retro-stamp hidden md:flex absolute top-2 right-0 rotate-12">
+            <span class="font-stamp text-[8px] font-bold tracking-[0.14em] uppercase">DEZEMBRO</span>
+            <span class="font-holiday text-[18px] leading-none my-0.5">25</span>
+            <span class="font-stamp text-[8px] font-bold tracking-[0.12em] uppercase">2026</span>
+          </div>
+        </header>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- PARTE 1: QUE BOM TER VOCÊ AO MEU LADO                    -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 sm:mb-14 relative">
+          <!-- Texto 1 em bilhete vintage -->
+          <div class="lg:col-span-6 relative">
+            <div class="tape-gingham -top-3 left-6 -rotate-3"></div>
+            <div class="note-card p-6 sm:p-8 -rotate-1">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-stamp text-[10px] uppercase tracking-[0.18em] text-[#9f2326] font-bold">
+                  Bilhete nº 01
+                </span>
+                <span class="sparkle text-lg">✦</span>
+              </div>
+
+              <h2 class="font-serif-card text-[26px] sm:text-[31px] text-[#1f5338] font-bold leading-tight mb-4">
+                Que bom ter você ao meu lado
+              </h2>
+
+              <div class="space-y-3.5 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-[#3e2820]">
+                <p>
+                  Pai, parando pra pensar neste fim de ano, uma das coisas que mais me deixa feliz é ver como é bom ter você aqui ao meu lado depois de tanto tempo.
+                </p>
+                <p>
+                  Mesmo com a vida correndo, o tempo passando e tudo mudando o tempo todo, poder contar com a sua presença, rir junto e dividir esses momentos com você não tem preço.
+                </p>
+                <p class="font-hand text-[25px] text-[#9f2326] font-bold leading-snug pt-1">
+                  É muito bom ter o meu pai por perto! ♥
+                </p>
+              </div>
+            </div>
+
+            <!-- Boneco de neve + carimbo preenchendo bem o rodapé do bilhete -->
+            <div class="flex items-end justify-between px-2 mt-1">
+              <div class="retro-stamp w-24 h-24 -rotate-6 mb-2 hidden sm:flex">
+                <span class="font-stamp text-[7.5px] font-bold uppercase tracking-[0.12em]">DEPOIS DE</span>
+                <span class="font-hand text-[19px] font-bold leading-none my-0.5 text-[#1f5338]">Tanto Tempo</span>
+                <span class="font-stamp text-[7.5px] font-bold uppercase">JUNTOS</span>
+              </div>
+              <img
+                src="assets/stickers/snowman.jpg"
+                alt="Boneco de neve retrô com bengala doce"
+                class="sticker-blend sticker-float w-32 sm:w-36 -mt-8 ml-auto -mr-2 rotate-6 relative z-20"
+              />
+            </div>
+          </div>
+
+          <!-- Polaroid única em destaque (formatura-caminhonete) + enfeites ao redor -->
+          <div class="lg:col-span-6 relative flex justify-center items-center py-2">
+            <!-- Laço no canto superior direito da polaroid -->
+            <img
+              src="assets/stickers/bow.jpg"
+              alt=""
+              aria-hidden="true"
+              class="sticker-blend w-24 sm:w-28 absolute -top-5 right-3 sm:right-8 rotate-12 z-20"
+            />
+
+            <figure
+              class="polaroid rotate-2 w-full max-w-[340px] sm:max-w-[370px] js-zoom-photo"
+              style="--hover-rot: 0deg;"
+              data-src="assets/fotos/formatura-caminhonete.jpg"
+              data-caption="Eu e você na frente da caminhonete — uma das minhas fotos favoritas!"
+            >
+              <div class="tape-green -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+              <div class="polaroid-photo aspect-[3/4]">
+                <img
+                  src="assets/fotos/formatura-caminhonete.jpg"
+                  alt="João e Alexandre sorrindo na frente da caminhonete dourada"
+                  class="w-full h-full object-cover object-[50%_26%]"
+                />
+              </div>
+              <figcaption class="polaroid-caption !text-[23px]">a gente sorrindo! ✨</figcaption>
+            </figure>
+
+            <!-- Selo circular no canto inferior esquerdo da polaroid -->
+            <div class="retro-stamp-red w-24 h-24 hidden sm:flex absolute -bottom-2 left-2 sm:left-6 -rotate-12 z-20">
+              <span class="text-xs leading-none">★</span>
+              <span class="font-stamp text-[8.5px] font-bold uppercase tracking-[0.12em] leading-tight mt-0.5">PAI &amp;<br/>FILHO</span>
+              <span class="font-stamp text-[8px] opacity-90 mt-0.5">SEMPRE</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Divisor fofo com estrelinhas e lacinho -->
+        <div class="ornament-divider my-8 sm:my-10">
+          <span class="sparkle text-xl">✦</span>
+          <img src="assets/stickers/bow.jpg" alt="" aria-hidden="true" class="sticker-blend w-20 sm:w-24"/>
+          <span class="sparkle text-xl">✦</span>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- PARTE 2: AGRADECIMENTO MAIS UMA VEZ POR TUDO             -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-7 items-center mb-12 sm:mb-14 relative">
+          <!-- Polaroids Flamengo + Formatura -->
+          <div class="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6 items-start order-2 lg:order-1">
+            <figure
+              class="polaroid rotate-2 js-zoom-photo"
+              style="--hover-rot: 0deg;"
+              data-src="assets/fotos/flamengo-juntos.jpg"
+              data-caption="Manto em dobro! Vermelho e preto que até combinam com o Natal."
+            >
+              <div class="tape-gingham -top-3 left-1/2 -translate-x-1/2 rotate-2"></div>
+              <div class="polaroid-photo aspect-[3/4]">
+                <img
+                  src="assets/fotos/flamengo-juntos.jpg"
+                  alt="João e Alexandre vestindo a camisa do Flamengo"
+                  class="w-full h-full object-cover object-[50%_18%]"
+                />
+              </div>
+              <figcaption class="polaroid-caption">só no estilo do Mengão</figcaption>
+            </figure>
+
+            <figure
+              class="polaroid -rotate-2 mt-6 sm:mt-10 js-zoom-photo"
+              style="--hover-rot: -1deg;"
+              data-src="assets/fotos/formatura-familia.jpg"
+              data-caption="Um dia de orgulho enorme, dividido com quem faz tudo valer a pena."
+            >
+              <div class="tape-gold -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+              <div class="polaroid-photo aspect-[3/4]">
+                <img
+                  src="assets/fotos/formatura-familia.jpg"
+                  alt="Foto da formatura de João ao lado de Alexandre e família"
+                  class="w-full h-full object-cover object-[50%_30%]"
+                />
+              </div>
+              <figcaption class="polaroid-caption">dia de formatura ♥</figcaption>
+            </figure>
+          </div>
+
+          <!-- Texto 2 em papel pautado vintage -->
+          <div class="lg:col-span-5 order-1 lg:order-2 relative">
+            <div class="tape-green -top-3 right-8 rotate-3"></div>
+            <div class="note-card-lined p-6 sm:p-7 rotate-1">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-stamp text-[10px] uppercase tracking-[0.18em] text-[#1f5338] font-bold">
+                  Bilhete nº 02
+                </span>
+                <span class="sparkle text-lg">✦</span>
+              </div>
+
+              <h2 class="font-serif-card text-[26px] sm:text-[29px] text-[#9f2326] font-bold leading-tight mb-4">
+                Mais uma vez, obrigado por tudo
+              </h2>
+
+              <div class="space-y-3.5 text-[15.5px] sm:text-[16.5px] leading-[1.78] text-[#3e2820]">
+                <p>
+                  Queria te agradecer mais uma vez por tudo, pai — por cada conversa, cada força, cada momento bom que a gente compartilhou e por nunca deixar faltar carinho e apoio.
+                </p>
+                <p>
+                  Obrigado pelas risadas simples, pelo cuidado nos detalhes e por ser esse exemplo firme e verdadeiro na minha vida. Sou muito grato por absolutamente tudo o que você faz e representa pra mim.
+                </p>
+                <p class="font-hand text-[25px] text-[#1f5338] font-bold leading-snug pt-1">
+                  De verdade: obrigado por tudo mesmo!
+                </p>
+              </div>
+            </div>
+
+            <!-- Gingerbread retrô fofo + carimbo -->
+            <div class="flex items-center justify-between mt-2 px-1">
+              <img
+                src="assets/stickers/gingerbread.jpg"
+                alt="Biscoito de gengibre vintage com gravata borboleta vermelha"
+                class="sticker-blend sticker-float w-24 sm:w-28 -mt-6 -ml-2 -rotate-12 relative z-20"
+              />
+              <div class="retro-stamp w-24 h-24 -rotate-6 shrink-0">
+                <span class="font-stamp text-[8px] font-bold uppercase tracking-[0.12em]">100%</span>
+                <span class="font-hand text-[19px] font-bold leading-none my-0.5 text-[#1f5338]">Gratidão</span>
+                <span class="font-stamp text-[8px] font-bold uppercase tracking-[0.1em]">SEMPRE</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- PARTE 3: FOTO DE FAMÍLIA POSTAL + PAPAI NOEL RETRÔ       -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <section class="relative max-w-[820px] mx-auto mb-12 sm:mb-14 pt-6">
+          <!-- Papai Noel retrô no cantinho superior direito -->
+          <img
+            src="assets/stickers/santa.jpg"
+            alt="Papai Noel retrô com bengala doce"
+            class="sticker-blend sticker-float w-28 sm:w-40 absolute -top-10 -right-2 sm:-right-7 rotate-6 z-20"
+          />
+
+          <figure
+            class="polaroid rotate-[0.8deg] !pb-12 sm:!pb-14 js-zoom-photo"
+            style="--hover-rot: 0deg;"
+            data-src="assets/fotos/familia-selfie.jpg"
+            data-caption="Todo mundo sorrindo junto — esse é o clima que eu quero levar pra sempre!"
+          >
+            <div class="tape-gingham -top-3 left-8 sm:left-16 -rotate-6"></div>
+            <div class="tape-green -bottom-3 right-8 sm:right-16 rotate-3"></div>
+            <div class="polaroid-photo aspect-[16/9]">
+              <img
+                src="assets/fotos/familia-selfie.jpg"
+                alt="Selfie alegre de João, Alexandre e família juntos"
+                class="w-full h-full object-cover object-[50%_24%]"
+              />
+            </div>
+            <figcaption class="polaroid-caption !text-[24px] sm:!text-[28px] !bottom-2.5 text-[#9f2326]">
+              nada melhor do que estar junto de quem a gente ama ♥
+            </figcaption>
+          </figure>
+
+          <!-- Selo redondo vermelho no cantinho esquerdo -->
+          <div class="retro-stamp-red hidden sm:flex absolute -bottom-5 -left-6 -rotate-12 z-20">
+            <span class="text-xs leading-none">✦</span>
+            <span class="font-stamp text-[9px] font-bold uppercase tracking-[0.14em] leading-tight mt-0.5">MERRY<br/>CHRISTMAS</span>
+            <span class="font-stamp text-[8px] opacity-90 mt-0.5">2026</span>
+          </div>
+        </section>
+
+        <!-- Divisor ornamental -->
+        <div class="ornament-divider my-8 sm:my-10">
+          <span class="sparkle text-lg">✧</span>
+          <span class="sparkle twinkle text-2xl text-[#9f2326]">✦</span>
+          <span class="sparkle text-lg">✧</span>
+        </div>
+
+        <!-- ════════════════════════════════════════════════════════ -->
+        <!-- FINALIZAÇÃO: DESEJANDO UM ÓTIMO NATAL                    -->
+        <!-- ════════════════════════════════════════════════════════ -->
+        <footer class="relative max-w-[820px] mx-auto text-center">
+          <img
+            src="assets/stickers/bow.jpg"
+            alt=""
+            aria-hidden="true"
+            class="sticker-blend w-28 sm:w-32 mx-auto -mb-5 relative z-20"
+          />
+
+          <div class="note-card p-7 sm:p-10 md:p-12 pt-10 flex flex-col items-center gap-4 relative overflow-hidden">
+            <span class="sparkle twinkle text-xl absolute top-5 left-6">✦</span>
+            <span class="sparkle twinkle text-xl absolute top-5 right-6" style="animation-delay:0.7s">✦</span>
+
+            <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <img src="assets/stickers/tree.jpg" alt="Árvore de Natal em aquarela" class="sticker-blend w-20 sm:w-24"/>
+              <div class="text-center sm:text-left">
+                <span class="font-stamp text-[10px] uppercase tracking-[0.2em] text-[#9f2326] font-bold block mb-2.5">
+                  Mensagem Final
+                </span>
+                <h2 class="font-retro-script retro-ribbon-title text-[38px] sm:text-[54px] leading-[1.12]">
+                  Um Ótimo Natal!
+                </h2>
+              </div>
+            </div>
+
+            <p class="font-body-card text-[16px] sm:text-[18px] leading-[1.82] text-[#3e2820] max-w-[600px] mt-1">
+              Que o seu Natal seja cheio de paz, saúde, comida boa, risada alta e aquele coração tranquilo de quem é muito querido. Que o próximo ano venha ainda mais leve e cheio de coisas boas pra você, pai!
+            </p>
+
+            <div class="mt-2 pt-4 border-t-2 border-dotted border-[#9f2326]/35 w-full max-w-[440px] flex flex-col items-center gap-1">
+              <span class="font-hand text-[32px] sm:text-[38px] text-[#1f5338] font-bold leading-none">
+                Um ótimo Natal, Alexandre!
+              </span>
+              <span class="font-stamp text-[11px] uppercase tracking-[0.18em] text-[#9f2326] font-bold mt-2">
+                Com todo carinho, seu filho João • 2026
+              </span>
+            </div>
+
+            <!-- Botões fofos finais -->
+            <div class="flex flex-wrap items-center justify-center gap-3 mt-4 no-print">
+              <button id="btn-celebrate" type="button" class="btn-xmas-primary">
+                <span>Soltar brilhos</span>
+                <span>✦</span>
+              </button>
+              <button onclick="window.print()" type="button" class="btn-xmas-secondary">
+                <span>Imprimir cartão</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="font-stamp text-[10px] uppercase tracking-[0.2em] text-[#694c40] mt-6">
+            ★ Feito com carinho por João para Alexandre • Feliz Natal 2026 ★
+          </p>
+        </footer>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox em estilo cartão postal ao clicar em qualquer polaroid -->
+  <div id="photo-lightbox" class="lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+    <div class="lightbox-card">
+      <button id="lightbox-close" type="button" class="btn-xmas-secondary !py-1.5 !px-3.5 self-end">
+        Fechar ✕
+      </button>
+      <img id="lightbox-img" src="" alt=""/>
+      <p id="lightbox-caption" class="font-hand text-[24px] sm:text-[26px] text-[#3e2820] text-center font-bold leading-tight px-2"></p>
+    </div>
+  </div>
+
+  <!-- Notificação festiva -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
